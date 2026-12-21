@@ -1,0 +1,18 @@
+Local Commitkin-style Go replay, macOS arm64, Go 1.27.5
+Consumer: agent-fox-dev/spec at cc4d0bc56a81cb7514b2d80c27d2fd9d56ac5a4b
+Command: GOWORK=off GOPROXY=off go test -mod=readonly -count=1 ./internal/agentrun
+Nested module: github.com/agent-fox-dev/agentkit-go/codesearch v0.0.0-20261015152137-0da59715aa03
+
+BASE root source 9d1f05eb07e33765e9a493b1be587c73e668b569
+ZIP content hash: h1:HhcbrkdZ/Kk5FBDh6eQq9WWGV50nm+t3TeTis+PiJro=
+PASS: ok github.com/agent-fox-dev/spec/internal/agentrun 0.607s
+
+CANDIDATE root source 85939faff7e6a431d6dc967daf12cc6c0966ec8b (attempt 1)
+ZIP content hash: h1:Vm4bwfvW6+1tv0eGJ3AHXupCZaFu4c6mZuRsi1mKs+w=
+FAIL: compiler reports undefined tools.IgnoreOptions, tools.Workspace, tools.Walk and tools.WalkOptions in unchanged nested codesearch module.
+
+CANDIDATE root source 85939faff7e6a431d6dc967daf12cc6c0966ec8b (independent attempt 2)
+Same failure diagnostic and same ZIP hash.
+
+All base/candidate/repeat/control attempts selected 268 other modules with identical fingerprint c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe.
+Local only; no hosted workflow was run. The consumer module metadata was prepared by adding 108 go.sum checksum/metadata entries from public Go module downloads. No dependency versions changed.
