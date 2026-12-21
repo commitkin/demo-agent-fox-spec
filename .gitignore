@@ -1,0 +1,10 @@
+# Claude
+.claude/worktrees/
+
+# own files
+stuff.md
+prompts.md
+hack/*
+# build output
+/build/
+coverage.txt
