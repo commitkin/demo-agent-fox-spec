@@ -1,0 +1,10 @@
+Separate local reverted-root control — Go 1.27.5 darwin/arm64
+Consumer: agent-fox-dev/spec cc4d0bc56a81cb7514b2d80c27d2fd9d56ac5a4b
+Command: GOWORK=off GOPROXY=off go test -mod=readonly -count=1 ./internal/agentrun
+Root: #139 parent 9d1f05eb07e33765e9a493b1be587c73e668b569
+Nested codesearch: v0.0.0-20261015152137-0da59715aa03
+
+Metadata was normalized identically to the comparison: direct root pseudo-version, no root replace, exclude only root v0.0.0 placeholder, and verified module downloads. This passes with the #139 root API change reverted.
+PASS: ok github.com/agent-fox-dev/spec/internal/agentrun 0.583s
+
+Other 268 selected modules matched the candidate attempts at fingerprint c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe. Local control only.

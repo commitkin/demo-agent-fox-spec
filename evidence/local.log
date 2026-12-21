@@ -1,0 +1,31 @@
+Local Go module replay — Go 1.27.5, darwin/arm64
+Consumer upstream snapshot: agent-fox-dev/spec cc4d0bc56a81cb7514b2d80c27d2fd9d56ac5a4b
+Test command: GOWORK=off GOPROXY=off go test -mod=readonly -count=1 ./internal/agentrun
+Original nested codesearch pin: v0.0.0-20261015152137-0da59715aa03
+
+Common metadata preparation (applied equally to all packaged attempts):
+- direct root requirement v0.0.0-20261015152137-0da59715aa03
+- removed root replace for v0.0.0
+- excluded only github.com/agent-fox-dev/agentkit-go v0.0.0, the unpublished nested-module placeholder
+- go mod download all; go mod verify: all modules verified
+- module identities, versions and hashes compared with the original effective replacement graph: all 268 non-target modules matched; codesearch pin unchanged. The root effective release sum is h1:3uUKR5AGDCKjof5P+ze001JV299OZgRZqTG52HuzDnE=.
+- 224 go.sum checksum lines were added by go mod download all; no module version changed.
+
+BASE ROOT ZIP from #139 parent 9d1f05eb07e33765e9a493b1be587c73e668b569
+Verified module content hash: h1:HhcbrkdZ/Kk5FBDh6eQq9WWGV50nm+t3TeTis+PiJro=
+PASS: ok github.com/agent-fox-dev/spec/internal/agentrun 0.590s
+
+CANDIDATE ROOT ZIP from #139 merge 85939faff7e6a431d6dc967daf12cc6c0966ec8b
+Verified module content hash: h1:Vm4bwfvW6+1tv0eGJ3AHXupCZaFu4c6mZuRsi1mKs+w=
+Two independent attempts failed at compile time in the unchanged external nested codesearch module:
+- undefined: tools.IgnoreOptions
+- undefined: tools.Workspace
+- undefined: tools.Walk
+- undefined: tools.WalkOptions
+The compiler file paths are under agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03. These are dependency compiler errors, not errors in spec source or its tests.
+
+SEPARATE REVERT CONTROL
+The same command passed when the root artifact was the pre-#139 parent; nested codesearch and all 268 other selected modules remained fixed. Pass: ok github.com/agent-fox-dev/spec/internal/agentrun 0.583s.
+
+Across all four packaged attempts the helper selected the same direct root version, verified each local artifact, and reported identical 268-module fingerprint c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe.
+Local results only; hosted results are separately recorded in the report.
