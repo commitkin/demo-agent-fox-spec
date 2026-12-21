@@ -3,7 +3,7 @@ module github.com/agent-fox-dev/spec
 go 1.27
 
 require (
-	github.com/agent-fox-dev/agentkit-go v0.0.0
+	github.com/agent-fox-dev/agentkit-go v0.0.0-20261015152137-0da59715aa03
 	github.com/agent-fox-dev/agentkit-go/codesearch v0.0.0-20261015152137-0da59715aa03
 	github.com/anthropics/anthropic-sdk-go v1.79.1
 	github.com/goccy/go-yaml v1.19.2
@@ -121,4 +121,4 @@ require (
 	google.golang.org/protobuf v1.36.11 // indirect
 )
 
-replace github.com/agent-fox-dev/agentkit-go v0.0.0 => github.com/agent-fox-dev/agentkit-go v0.0.0-20261015152137-0da59715aa03
+exclude github.com/agent-fox-dev/agentkit-go v0.0.0
