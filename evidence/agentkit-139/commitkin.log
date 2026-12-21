@@ -1,0 +1,61 @@
+Agent Fox • Commitkin hosted comparison for agentkit-go #139
+Sanitized record from the production check, workflow log and execution evidence
+
+https://github.com/commitkin/demo-agentkit-go/pull/1/checks?check_run_id=156820056180
+Commitkin App 2043789    failure    regression / candidate_failed
+Comparison    01a298d9-92d6-7e0c-8fab-50d035f23d5b
+Execution     01a298d9-d6ba-7eb2-8dfd-ff500e89aeed
+Workflow      https://github.com/commitkin/demo-agent-fox-spec/actions/runs/50814329647/job/156820271970
+Attempt 1     Linux amd64, Go 1.27.5, Commitkin 0.0.1
+Runner SHA-256  303a24a9cbad059e01d9125a49a9f2644bd1ac4c9e514043e05c713323fd8737
+Go image        sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+Image config    sha256:0a8feea804651ce50932b36253b27566fe2bdca8289455a324aae2da2375dbce
+
+Upstream parent   9d1f05eb07e33765e9a493b1be587c73e668b569
+Demo base         cd8c344cfebed6f3c1c1c8bce3024d9bd3189dcb
+Upstream merge    85939faff7e6a431d6dc967daf12cc6c0966ec8b
+Demo head         58d46630f341b1072ce56e431870e7474ee54cdc
+Tested merge      a0c8bea5401ab2d94e1319d22b10bed3f63b25b9
+Head and merge tree  308363b12a6b87ab7693d5fdcd90dee734f80273
+Both producer snapshots replace the README and omit two upstream workflows.
+All Go sources match their respective upstream snapshots.
+
+Agent Fox spec at c3527ea7537084f5da51baa96786b3d9ce76248c
+Original spec source cc4d0bc56a81cb7514b2d80c27d2fd9d56ac5a4b
+Unchanged internal/agentrun tree 0b4647c36ac5c3a6f1748ac445c1fde70842b8f1
+Command    go test ./internal/agentrun
+Root       github.com/agent-fox-dev/agentkit-go v0.0.0-20261015152137-0da59715aa03
+Separate   github.com/agent-fox-dev/agentkit-go/codesearch v0.0.0-20261015152137-0da59715aa03
+Checksum   h1:2vXKNQA27LyhfU0eJby2ixAzvoBdSiPDw1cnqLeFZMk=
+268 non-target modules including codesearch, unchanged versions and sums
+Graph SHA-256   c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe
+The demo requires the effective root version directly, removes the version-specific
+replacement and excludes the v0.0.0 placeholder. It adds 224 go.sum lines.
+The helper checked the selected local root against each ZIP. The nested codesearch
+module has its own go.mod, so the root ZIP excludes the updated codesearch source.
+
+Base       1 attempt, 26 passed
+ZIP and installed SHA-256   84bc8a6ae33027e0fc3fbf22b7ebcec91b006c1ec3a1ac65c4af1ba12fefdc03
+Candidate  1 attempt, 0 tests executed, confirmed dependency compiler failure
+ZIP and installed SHA-256   a7bceeff8450a63c487a3564bf247b8e2b5129bb52de79c01e2d806e39743cf8
+No retries. No hosted control. The runner reproduced the compiler diagnostics
+while compiling the selected consumer package with vet disabled.
+
+Downstream build failed · github.com/agent-fox-dev/agentkit-go/codesearch
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/dirty.go:247:12: undefined: tools.Workspace
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/dirty.go:248:11: undefined: tools.IgnoreOptions
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/dirty.go:260:12: undefined: tools.Walk
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/dirty.go:263:9: undefined: tools.WalkOptions
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:143:20: undefined: tools.Workspace
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:153:25: undefined: tools.Workspace
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:186:14: undefined: tools.Workspace
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:667:15: undefined: tools.Walk
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:667:57: too many errors
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:667:57: undefined: tools.WalkOptions
+/opt/commitkin/go-mod/github.com/agent-fox-dev/agentkit-go/codesearch@v0.0.0-20261015152137-0da59715aa03/index.go:95:15: undefined: tools.IgnoreOptions
+Failure SHA-256   f4e7920f409552b70b8b435d3cd7ad82d94de8b43c7be358691b293b542258af
+
+The separate verification workflow 50813424697 passed 26 once.
+Earlier check 156655322494 on 7b115991386c6565ae3d21638eb82a74e7da8bd9 was
+neutral. One base passed 26. Two candidate invocations produced no accepted
+result. Neither invocation contributes to the counts above.

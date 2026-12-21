@@ -1,0 +1,34 @@
+Agent Fox • Separate local reverted-root control
+
+Agent Fox spec at c3527ea7537084f5da51baa96786b3d9ce76248c
+Original spec source cc4d0bc56a81cb7514b2d80c27d2fd9d56ac5a4b
+Unchanged internal/agentrun tree 0b4647c36ac5c3a6f1748ac445c1fde70842b8f1
+Command    go test ./internal/agentrun
+Root       github.com/agent-fox-dev/agentkit-go v0.0.0-20261015152137-0da59715aa03
+Separate   github.com/agent-fox-dev/agentkit-go/codesearch v0.0.0-20261015152137-0da59715aa03
+Checksum   h1:2vXKNQA27LyhfU0eJby2ixAzvoBdSiPDw1cnqLeFZMk=
+268 non-target modules including codesearch, unchanged versions and sums
+Graph SHA-256   c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe
+
+The audited parent of the empty PR revision was 7b115991386c6565ae3d21638eb82a74e7da8bd9.
+Its tree matches the tested merge, 308363b12a6b87ab7693d5fdcd90dee734f80273.
+Reverting fe044f02c6a7a2a22d8a909755a8f224214d1626 in a disposable checkout
+restored d316bc434a5a7ad9ad88770e4fd3ab1d6154338a, the exact demo base tree.
+The rebuilt ZIP was byte-identical to the local base ZIP and its SHA-256
+matched the installed hosted baseline. Only the root change was reversed.
+
+Local Docker, Linux arm64, Go 1.27.5, golang:1.27.5-bookworm
+Go suite from Commitkin 934baf5069fe50ad7ee33016c12b75e018e71a82
+Image config sha256:d28cb4d0da671bc69a3d7f912c65b4e72a882339196fccda1bbe9ef58ea24343
+Setup used a local file proxy with go mod download all and go mod verify.
+Build and test ran offline in fresh containers. Hosted Linux used amd64.
+The local and hosted prepared images differ.
+
+Control exit 0, 26 passed in one invocation
+COMMITKIN_PACKAGE {"artifact":"84bc8a6ae33027e0fc3fbf22b7ebcec91b006c1ec3a1ac65c4af1ba12fefdc03","dependencies":"c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe","installed":"84bc8a6ae33027e0fc3fbf22b7ebcec91b006c1ec3a1ac65c4af1ba12fefdc03","selected_version":"v0.0.0-20261015152137-0da59715aa03"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Baseline":{"Roots":{"github.com/agent-fox-dev/spec/internal/agentrun":true},"Imports":{"github.com/agent-fox-dev/agentkit-go/catalog":["bab21e8ed30bae01e1add1eb7456794a44b576fd5bf944d2aa355ee775e8046e"],"github.com/agent-fox-dev/agentkit-go/core":["017b2374ba41b07ec36bf4d683a8e9cb252aa4d4fd580d42fdda44fe1c25a930","b3ac11e13bbe83dba842f3b3ac8d7703245a2e308c7dbf480c44e78601864e6b","f08c5928f149c854b9b5ac351db3d7868734ffb35c287a83c37e8100e2ddb807","bddd2fd3a3b1772cd43311195b3d8159e6507f192044b15a0598f0d93259143a","c224d1ef4c227f10746993a1a6c12bdb6989ad598dcacb4fc3b39a6c830c6ace"],"github.com/agent-fox-dev/agentkit-go/outline":["7151df35ffd996de52d5d853ed783dbfa749b136efdb5662bb3944f165156935"],"github.com/agent-fox-dev/agentkit-go/provider/anthropic":["c36cc1f353c28501c060a1a778f64091b8125cc4a1293ea102c18e6a539942b6","bd43fdaa2a6533afa02395dd94b7cadeb17d996a365a62c2b390e0f23697db2c"],"github.com/agent-fox-dev/agentkit-go/tools":["b4941de17df7665aab00932d1c4277f4de084842315a4abd9fbf900af88df623","e9c4fdb65b3bceb933a9631cc35bbc94dced646669c5dd6f3b1d12dba3e23569","b61343a1f5273ddb2f167b68cc71420469c7459e9c0341ff162e1ed3690a9c87"]},"Version":"v0.0.0-20261015152137-0da59715aa03","Dependencies":"c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe"},"Passed":26,"Failures":null}
+
+Separately, the same local setup passed 26 with the base and reproduced
+the codesearch compiler failure with zero named tests on the candidate.
+This control establishes the effect of reverting the root change alone.
