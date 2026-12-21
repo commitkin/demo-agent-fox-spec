@@ -1,0 +1,26 @@
+Production Commitkin comparison — incomplete, not a regression verdict
+App: Commitkin GitHub App 2043789
+Producer PR: https://github.com/commitkin/demo-agentkit-go/pull/1
+Producer head: 7b115991386c6565ae3d21638eb82a74e7da8bd9
+Base: cd8c344cfebed6f3c1c1c8bce3024d9bd3189dcb
+Proposed merge: 338171a27fd37fef8ac2098de7af31790fd81fb8
+Comparison: 01a297d5-c768-7298-ad63-a4a4eb5fd771
+Check: 156655322494
+Consumer SHA: d61d71f547339738cd96575aba4d04324c57fd66
+Consumer workflow: https://github.com/commitkin/demo-agent-fox-spec/actions/runs/50765624220
+Execution: 01a297d6-08e2-7b3b-84f7-337e238996c7
+Job: 156655498481, attempt 1
+Runner: 0.0.1, Go 1.27.5, Linux amd64
+Command: go test ./internal/agentrun
+
+Production evidence:
+- Base: one test attempt, 26 passed; package artifact and installed SHA-256 84bc8a6ae33027e0fc3fbf22b7ebcec91b006c1ec3a1ac65c4af1ba12fefdc03.
+- Candidate package artifacts: two invocations, both package and installed SHA-256 a7bceeff8450a63c487a3564bf247b8e2b5129bb52de79c01e2d806e39743cf8.
+- Both candidate invocations ended missing_result. No candidate test result or diagnostic was accepted.
+- Other-module fingerprint: c17ca4b2f51a6162ff6da7033a95a984c12e108b4f745b4745845de2c8e761fe, matching local.
+- Execution status: incomplete / unrecognized_output; detail: test command ended without a result.
+- App check conclusion: neutral, “Coverage is incomplete. Open the run for the reason.”
+
+Command verification is separate: workflow https://github.com/commitkin/demo-agent-fox-spec/actions/runs/50764676942, execution 01a297d0-90fc-7446-8ce2-4aa3076914dd, passed 26 tests and enabled the consumer. This is not a control for the candidate comparison.
+
+No hosted control ran. Local comparison and passing control are recorded separately in local.log and control.log. Do not describe this hosted result as candidate_failed or as a verified regression.
